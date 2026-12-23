@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Surprise 🎁</title>
+
+  <!-- Google Fonts: Romantic Serif + Clean UI + Bangla Support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #090a0f url('background.jpg') no-repeat center center / cover;
+      padding: 20px;
+      text-align: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 10, 0.35);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(16, 18, 25, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 201, 122, 0.25);
+      padding: 36px 26px;
+      border-radius: 24px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6), 0 0 28px rgba(194, 24, 91, 0.16);
+      max-width: 450px;
+      width: 100%;
+      color: #fff;
+      transition: all 0.4s ease;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', 'Hind Siliguri', serif;
+      
+      margin-bottom: 8px;
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.4px;
+    }
+
+    .subtitle {
+      color:;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #d6d9e2;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid rgba(244, 143, 177, 0.55);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+      text-align: center;
+      margin-bottom: 16px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    input[type="text"]::placeholder {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    input[type="text"]:focus {
+      border-color: #f6d38b;
+      box-shadow: 0 0 12px rgba(246, 211, 139, 0.25);
+    }
+
+    .primary-btn {
+      background: black;
+      color: #fff;
+      border: none;
+      padding: 13px 30px;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(158, 27, 66, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 24px rgba(158, 27, 66, 0.55);
+    }
+
+    .secondary-btn {
+      margin-top: 12px;
+      background: transparent;
+      color: #f6d38b;
+      border: 1.5px solid rgba(246, 211, 139, 0.45);
+      border-radius: 22px;
+      padding: 9px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .secondary-btn:hover {
+      background: rgba(246, 211, 139, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .error {
+      color: #ff8a80;
+      font-size: 0.85rem;
+      margin-top: 12px;
+      display: none;
+    }
+
+    /* ধাপ ২: ফুলের তোড়ার ফোটার অংশ */
+    #flowerSection {
+      display: none;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .flower-container {
+      position: relative;
+      width: 245px;
+      height: 245px;
+      margin: 6px auto 22px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .flower-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform: scale(0.2);
+      opacity: 0;
+      filter: blur(5px);
+    }
+
+    .bloom .flower-img {
+      animation: bloomSlow 3.2s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+
+    /* ব্ল্যাক কভার ও গোল্ডেন চেইন র‍্যাপার */
+    .chain-btn-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-top: 6px;
+      border-radius: 18px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .chain-btn-wrapper.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    #birthdayBtn {
+      position: relative;
+      background: #000000;
+      color: #fff6de;
+      border: 1.5px solid rgba(255, 212, 110, 0.6);
+      padding: 15px 40px;
+      min-width: 245px;
+      border-radius: 18px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.35;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85), 0 0 20px rgba(245, 194, 73, 0.28);
+      transition: transform 0.2s, box-shadow 0.3s, border-color 0.3s;
+      overflow: hidden;
+    }
+
+    #birthdayBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.9), 0 0 28px rgba(255, 212, 110, 0.45);
+    }
+
+    #birthdayBtn .sub-text {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ffd778;
+      margin-top: 2px;
+    }
+
+    .chain-curtain {
+      position: absolute;
+      inset: 0;
+      background: #000000;
+      border: 1.5px solid rgba(255, 212, 110, 0.65);
+      border-radius: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+      transform-origin: right center;
+    }
+
+    .chain-svg {
+      width: 108%;
+      height: 28px;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 8px rgba(245, 194, 73, 0.45));
+    }
+
+    .chain-lock {
+      position: absolute;
+      font-size: 1.25rem;
+      background: linear-gradient(145deg, #fff0b8, #d49b27 55%, #7c5206);
+      border: 1.5px solid #fff3c4;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.9), 0 0 14px rgba(255, 213, 102, 0.55);
+      transition: transform 0.45s ease, opacity 0.35s ease;
+    }
+
+    .chain-btn-wrapper.unlocked .chain-curtain {
+      transform: translateX(115%);
+      opacity: 0;
+    }
+
+    .chain-btn-wrapper.unlocked .chain-lock {
+      transform: translateX(20px) scale(1.25) rotate(25deg);
+      opacity: 0;
+    }
+
+    .chain-btn-wrapper.shaking {
+      animation: chainShake 0.35s ease;
+    }
+
+    .chain-btn-wrapper.unlocked #birthdayBtn {
+      border-color: #ffd778;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 215, 120, 0.52);
+    }
+
+    /* ধাপ ৩: ভিডিও সেকশন */
+    #videoSection {
+      display: none;
+      animation: fadeIn 0.7s ease;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 14px;
+      margin-top: 12px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      background: #000;
+    }
+
+    /* ধাপ ৪: বার্থডে উইশিং টেক্সট সেকশন */
+    #wishSection {
+      display: none;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .wish-box {
+      font-family: 'Cormorant Garamond', 'Hind Siliguri', serif;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(246, 211, 139, 0.35);
+      border-radius: 16px;
+      padding: 22px 18px;
+      margin: 16px 0 20px;
+      line-height: 1.75;
+      color: #f4e9d2;
+      font-size: 1.2rem;
+      text-align: center;
+      box-shadow: inset 0 0 20px rgba(246, 211, 139, 0.06);
+    }
+
+    .wish-box p {
+      font-family: inherit;
+      color: #f4e9d2;
+      margin-bottom: 12px;
+      font-size: inherit;
+    }
+
+    .wish-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .wish-signature {
+      font-family: 'Cormorant Garamond', 'Hind Siliguri', serif;
+      color: #ff9ec4;
+      font-weight: 600;
+      font-style: italic;
+      font-size: 1.15rem;
+      margin-top: 14px;
+    }
+
+    @keyframes bloomSlow {
+      0% {
+        transform: scale(0.2);
+        opacity: 0;
+        filter: blur(5px);
+      }
+      35% {
+        transform: scale(0.65);
+        opacity: 0.65;
+        filter: blur(2px);
+      }
+      75% {
+        transform: scale(0.95);
+        opacity: 0.95;
+        filter: blur(0);
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+        filter: blur(0) drop-shadow(0 10px 22px rgba(236, 64, 122, 0.25));
+      }
+    }
+
+    @keyframes chainShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- ধাপ ১: নাম লেখার বক্স -->
+    <div id="inputSection">
+      <h2>Enjoy Your Day✨</h2>
+      <p>Type your name to open a special surprise</p>
+      <input type="text" id="nameInput" placeholder="Enter your name..." />
+      <br />
+      <button class="primary-btn" onclick="checkName()">Open Gift 🎁</button>
+      <p class="error" id="errorMsg">Please enter a valid name! 😅</p>
+    </div>
+
+    <!-- ধাপ ২: ফুলের তোড়া ও চেইন-লক বাটন -->
+    <div id="flowerSection">
+      <h2 id="greetingText">A blooming surprise for you!</h2>
+      <div class="subtitle"></div>
+
+      <div class="flower-container" id="flowerContainer">
+        <img src="top.jpg" alt="Blooming Flowers" class="flower-img" id="flowerImg" />
+      </div>
+
+      <div class="chain-btn-wrapper" id="chainWrapper">
+        <button id="birthdayBtn" onclick="handleChainClick()">
+          Happy Birthday 🎉
+          <span class="sub-text" id="btnSubText">Click Here</span>
+
+          <div class="chain-curtain" aria-hidden="true">
+            <svg class="chain-svg" viewBox="0 0 280 28" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fff3b8" />
+                  <stop offset="45%" stop-color="#e5b33d" />
+                  <stop offset="85%" stop-color="#9e6d0b" />
+                  <stop offset="100%" stop-color="#5c3d02" />
+                </linearGradient>
+              </defs>
+              <rect x="4" y="6" width="28" height="16" rx="8" fill="none" stroke="url(#goldGrad)" stroke-width="4" />
+              <rect x="26" y="10" width="24" height="8" rx="4" fill="url(#goldGrad)" />
+              <rect x="44" y="6" width="28" height="16" rx="8" fill="none" stroke="url(#goldGrad)" stroke-width="4" />
+              <rect x="66" y="10" width="24" height="8" rx="4" fill="url(#goldGrad)" />
+              <rect x="84" y="6" width="28" height="16" rx="8" fill="none" stroke="url(#goldGrad)" stroke-width="4" />
+              <rect x="106" y="10" width="24" height="8" rx="4" fill="url(#goldGrad)" />
+              <rect x="124" y="6" width="28" height="16" rx="8" fill="none" stroke="url(#goldGrad)" stroke-width="4" />
+              <rect x="146" y="10" width="24" height="8" rx="4" fill="url(#goldGrad)" />
+              <rect x="164" y="6" width="28" height="16" rx="8" fill="none" stroke="url(#goldGrad)" stroke-width="4" />
+              <rect x="186" y="10" width="24" height="8" rx="4" fill="url(#goldGrad)" />
+              <rect x="204" y="6" width="28" height="16" rx="8" fill="none" stroke="url(#goldGrad)" stroke-width="4" />
+              <rect x="226" y="10" width="24" height="8" rx="4" fill="url(#goldGrad)" />
+              <rect x="244" y="6" width="28" height="16" rx="8" fill="none" stroke="url(#goldGrad)" stroke-width="4" />
+            </svg>
+            <div class="chain-lock">🔒</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- ধাপ ৩: ভিডিও সেকশন -->
+    <div id="videoSection">
+      <h2 id="videoTitle">Happy Birthday!🎂❤️</h2>
+      <video id="bdayVideo" controls playsinline>
+        <source src="birthday.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="btn-group">
+        <button class="primary-btn" onclick="showWish()">Go Next →</button>
+        <button class="secondary-btn" onclick="backToFlower()">See Flowers Again 🌸</button>
+      </div>
+    </div>
+
+    <!-- ধাপ ৪: বার্থডে উইশিং টেক্সট সেকশন -->
+    <div id="wishSection">
+      <h2 id="wishHeading">A Wish For You✨</h2>
+      <div class="subtitle">🎂💖</div>
+
+      <div class="wish-box">
+        <p id="wishGreeting">Happy Birthday!</p>
+        <p>
+          May this new journey  of your life bring endless smiles, peaceful days, and all the happiness your heart deserves. You truly make the world a little brighter just by being in it.
+        </p>
+        <p>
+          Keep smiling, keep shining, and never stop chasing your dreams!
+        </p>
+        <div class="wish-signature">— Always wishing you the very best❤️  <br>Sheikh Enan</div>
+      </div>
+
+      <div class="btn-group">
+        <button class="secondary-btn" onclick="backToVideo()">← Watch Video Again</button>
+        <button class="secondary-btn" onclick="backToFlower()">See Flowers Again 🌸</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const allowedName = ""; // নির্দিষ্ট নাম চাইলে এখানে দাও, যেমন "tania"
+
+    const flowerContainer = document.getElementById("flowerContainer");
+    const chainWrapper = document.getElementById("chainWrapper");
+    const btnSubText = document.getElementById("btnSubText");
+    const inputSection = document.getElementById("inputSection");
+    const flowerSection = document.getElementById("flowerSection");
+    const videoSection = document.getElementById("videoSection");
+    const wishSection = document.getElementById("wishSection");
+    const errorMsg = document.getElementById("errorMsg");
+    const greetingText = document.getElementById("greetingText");
+    const videoTitle = document.getElementById("videoTitle");
+    const wishHeading = document.getElementById("wishHeading");
+    const wishGreeting = document.getElementById("wishGreeting");
+    const bdayVideo = document.getElementById("bdayVideo");
+    const nameInput = document.getElementById("nameInput");
+
+    let currentName = "";
+    let isChainUnlocked = false;
+    let btnTimer = null;
+
+    nameInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") checkName();
+    });
+
+    function checkName() {
+      const enteredName = nameInput.value.trim();
+
+      if (!enteredName) {
+        errorMsg.textContent = "Please write your name first! 😊";
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      if (allowedName && enteredName.toLowerCase() !== allowedName.toLowerCase()) {
+        errorMsg.textContent = "Oops! This surprise is not for another name! 😜";
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      currentName = enteredName;
+      errorMsg.style.display = "none";
+      greetingText.textContent = `A blooming surprise for you, ${currentName}!`;
+      videoTitle.textContent = `Happy Birthday, ${currentName}! 🎂❤️`;
+      wishHeading.textContent = `Happy Birthday, ${currentName}! ✨`;
+      wishGreeting.textContent = `Dear ${currentName},`;
+
+      isChainUnlocked = false;
+      chainWrapper.classList.remove("show", "unlocked", "shaking");
+      btnSubText.textContent = "Click Here";
+
+      inputSection.style.display = "none";
+      wishSection.style.display = "none";
+      flowerSection.style.display = "block";
+
+      flowerContainer.classList.remove("bloom");
+      void flowerContainer.offsetWidth;
+      flowerContainer.classList.add("bloom");
+
+      clearTimeout(btnTimer);
+      btnTimer = setTimeout(() => {
+        chainWrapper.classList.add("show");
+      }, 3200);
+    }
+
+    function handleChainClick() {
+      if (!isChainUnlocked) {
+        chainWrapper.classList.add("shaking");
+
+        setTimeout(() => {
+          chainWrapper.classList.remove("shaking");
+          chainWrapper.classList.add("unlocked");
+          isChainUnlocked = true;
+        }, 300);
+
+        return;
+      }
+
+      showVideo();
+    }
+
+    function showVideo() {
+      flowerSection.style.display = "none";
+      wishSection.style.display = "none";
+      videoSection.style.display = "block";
+      bdayVideo.play().catch(() => {});
+    }
+
+    function showWish() {
+      bdayVideo.pause();
+      videoSection.style.display = "none";
+      flowerSection.style.display = "none";
+      wishSection.style.display = "block";
+    }
+
+    function backToVideo() {
+      wishSection.style.display = "none";
+      videoSection.style.display = "block";
+      bdayVideo.play().catch(() => {});
+    }
+
+    function backToFlower() {
+      bdayVideo.pause();
+      videoSection.style.display = "none";
+      wishSection.style.display = "none";
+      flowerSection.style.display = "block";
+      chainWrapper.classList.add("show");
+    }
+  </script>
+</body>
+</html>
